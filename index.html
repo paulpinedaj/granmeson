@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta - Gran Meson 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 10px;
+            flex: 1;
+        }
+        
+        .image-container {
+            width: 100%;
+            margin-bottom: 15px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .image-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .footer {
+            width: 100%;
+            max-width: 800px;
+            background-color: #111;
+            padding: 20px;
+            border-radius: 50px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        .footer-text {
+            color: #fff;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Botón de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.7);
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 8px;
+            }
+            
+            .image-container {
+                margin-bottom: 10px;
+            }
+            
+            .footer {
+                padding: 15px;
+            }
+            
+            .footer-logo {
+                height: 35px;
+            }
+            
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 5px;
+            }
+            
+            .image-container {
+                margin-bottom: 8px;
+                border-radius: 3px;
+            }
+            
+            .footer {
+                padding: 12px;
+                border-radius: 6px;
+            }
+            
+            .footer-logo {
+                height: 30px;
+            }
+            
+            .footer-text {
+                font-size: 12px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 15px;
+                right: 15px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="image-container">
+            <img src="img/gran_1.png" alt="Imagen 1">
+        </div>
+        
+        <div class="image-container">
+            <img src="img/gran_2.png" alt="Imagen 2">
+        </div>
+        
+        <div class="image-container">
+            <img src="img/gran_3.png" alt="Imagen 3">
+        </div>
+        
+        <div class="image-container">
+            <img src="img/gran_4.png" alt="Imagen 4">
+        </div>
+         <div class="image-container">
+            <img src="img/gran_5.png" alt="Imagen 4">
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <img src="https://skeleton.cl/logo/logo-skeleton.svg" alt="Logo Skeleton" class="footer-logo">
+        <p class="footer-text">© 2025 Skeleton.cl - Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/56951775936?text=Hola,%20atendiendo?" 
+       class="whatsapp-float" 
+       target="_blank"
+       aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Efecto de aparición al cargar la página y al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageContainers = document.querySelectorAll('.image-container');
+            
+            function checkVisibility() {
+                imageContainers.forEach(container => {
+                    const position = container.getBoundingClientRect();
+                    if(position.top < window.innerHeight - 50) {
+                        container.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Verificar visibilidad al cargar
+            checkVisibility();
+            
+            // Verificar visibilidad al hacer scroll
+            window.addEventListener('scroll', checkVisibility);
+        });
+    </script>
+</body>
+</html>
